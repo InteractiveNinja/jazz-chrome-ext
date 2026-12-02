@@ -4,7 +4,8 @@
   "scripts": {
     "test": "mocha src/test.js",
     "watch": "parcel watch",
-    "build": "parcel build"
+    "build": "parcel build",
+    "package": "npm run build && rm -f calculate-worktime-firefox.zip && zip -r calculate-worktime-firefox.zip manifest.json dist/main.js"
   },
   "source": "src/main.js",
   "main": "dist/main.js",

@@ -1,17 +1,30 @@
 {
     "name": "Calculate Worktime",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "description": "Determines how long you should work if you want",
     "manifest_version": 3,
-    "permissions": ["activeTab"],
-    "content_scripts": [{
-        "matches": ["https://jazz.hs.coop.ch/client/*"],
-        "js": ["/dist/main.js"]
-    }],
+    "permissions": [
+        "activeTab"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "https://jazz.hs.coop.ch/client/*"
+            ],
+            "js": [
+                "/dist/main.js"
+            ]
+        }
+    ],
     "browser_specific_settings": {
-        "firefox": {
+        "gecko": {
             "id": "calculate-worktime@jazz-ext",
-            "strict_min_version": "109.0"
+            "strict_min_version": "140.0",
+            "data_collection_permissions": {
+                "required": [
+                    "none"
+                ]
+            }
         }
     }
 }

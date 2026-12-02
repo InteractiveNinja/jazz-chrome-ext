@@ -7,10 +7,18 @@ let timerInterval;
 
 
 function displayTime(time, description) {
-    return `<span style="flex: 1; text-align: right; padding: 0 2px; font-size: 30px;">`
-        + time.toString()
-        + "</span><span class='time-description'>"
-        + description + "</span>";
+    let span = document.createElement("span");
+    span.style = "flex: 1; text-align: right; padding: 0 2px; font-size: 30px;";
+    span.appendChild(document.createTextNode(time.toString()));
+
+    let desc = document.createElement("span");
+    desc.classList.add("time-description");
+    desc.appendChild(document.createTextNode(description));
+
+    let fragment = document.createDocumentFragment();
+    fragment.appendChild(span);
+    fragment.appendChild(desc);
+    return fragment;
 }
 
 
@@ -82,7 +90,7 @@ function display(times) {
                     ev.preventDefault()
 
                     for (let i = 0; i < descElements.length; i++) {
-                        localStorage.setItem("text-" + i, descElements[i].innerHTML);
+                        localStorage.setItem("text-" + i, descElements[i].textContent);
                         descElements[i].contentEditable = false;
                     }
 
@@ -123,7 +131,7 @@ function display(times) {
         if (localStorage.getItem("text-" + i) != null) {
             hasCustomText = true;
         }
-        document.querySelector(".time-" + i).innerHTML = displayTime(times[i].value, times[i].text);
+        document.querySelector(".time-" + i).replaceChildren(displayTime(times[i].value, times[i].text));
     }
 
     if (hasCustomText) {
